@@ -1,0 +1,221 @@
+@import url('https://fonts.googleapis.com/css2?family=Outfit:wght@300..900&display=swap');
+
+.ambulance-services-premium-section {
+    position: relative;
+    padding: 120px 40px;
+    background: #ffffff;
+    min-height: 100vh;
+    display: flex;
+    align-items: center;
+    overflow: hidden;
+    font-family: 'Outfit', sans-serif;
+}
+
+.ap-container {
+    max-width: 1400px;
+    margin: 0 auto;
+    width: 100%;
+}
+
+.ap-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 80px;
+    align-items: center;
+}
+
+/* Content Side Styling */
+.ap-content-side {
+    padding-right: 50px;
+    max-width: 700px;
+}
+
+.ap-title {
+    font-size: 5rem;
+    font-weight: 900;
+    color: #1e40af; /* Primary Blue from image */
+    line-height: 1.1;
+    margin-bottom: 20px;
+    letter-spacing: -2px;
+}
+
+.ap-subtitle {
+    font-size: 1.6rem;
+    color: #475569;
+    font-weight: 500;
+    margin-bottom: 50px;
+    line-height: 1.4;
+    max-width: 550px;
+}
+
+.ap-features-list {
+    display: flex;
+    flex-direction: column;
+    gap: 35px;
+    margin-bottom: 50px;
+}
+
+.ap-feature-item {
+    display: flex;
+    gap: 24px;
+    align-items: flex-start;
+    padding: 15px;
+    border-radius: 20px;
+    transition: all 0.4s cubic-bezier(0.19, 1, 0.22, 1);
+}
+
+.ap-feature-item:hover {
+    background: #f8fafc;
+    transform: translateX(10px);
+}
+
+.ap-feature-icon-wrapper {
+    width: 65px;
+    height: 65px;
+    border-radius: 18px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+    background: #ffffff;
+    box-shadow: 0 10px 25px rgba(0, 0, 0, 0.08);
+}
+
+.feature-icon-sos {
+    color: #ef4444; /* Emergency Red */
+    width: 32px;
+    height: 32px;
+}
+
+.feature-icon-drivers {
+    color: #3b82f6; /* User Blue */
+    width: 32px;
+    height: 32px;
+}
+
+.feature-icon-smart {
+    color: #10b981; /* Success Green */
+    width: 32px;
+    height: 32px;
+}
+
+.ap-feature-text h3 {
+    font-size: 1.45rem;
+    font-weight: 800;
+    color: #1e293b;
+    margin-bottom: 8px;
+}
+
+.ap-feature-text p {
+    font-size: 1.05rem;
+    color: #64748b;
+    line-height: 1.5;
+    max-width: 480px;
+}
+
+/* Footer Banner Styling */
+.ap-footer-banner {
+    display: flex;
+    gap: 15px;
+    align-items: flex-start;
+    padding: 24px;
+    background: #eff6ff;
+    border-left: 5px solid #1e40af;
+    border-radius: 15px;
+}
+
+.ap-banner-check {
+    color: #1e40af;
+    flex-shrink: 0;
+}
+
+.ap-footer-banner p {
+    font-size: 1rem;
+    color: #1e3a8a;
+    font-weight: 600;
+    line-height: 1.5;
+    margin: 0;
+}
+
+/* Visual Side Styling */
+.ap-visual-side {
+    position: relative;
+}
+
+.ap-visual-wrapper {
+    position: relative;
+    z-index: 10;
+    border-radius: 40px;
+    overflow: hidden;
+    box-shadow: 0 50px 100px rgba(0, 0, 0, 0.15);
+}
+
+.ap-image-backdrop {
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(135deg, rgba(30, 64, 175, 0.1), rgba(16, 185, 129, 0.1));
+    z-index: 1;
+}
+
+.ap-main-image {
+    width: 100%;
+    height: auto;
+    display: block;
+    position: relative;
+    z-index: 2;
+    transition: transform 0.6s cubic-bezier(0.19, 1, 0.22, 1);
+}
+
+.ap-visual-wrapper:hover .ap-main-image {
+    transform: scale(1.03);
+}
+
+.ap-glass-element {
+    position: absolute;
+    width: 250px;
+    height: 250px;
+    border-radius: 50%;
+    filter: blur(80px);
+    z-index: -1;
+    opacity: 0.4;
+}
+
+.ap-glass-top {
+    top: -50px;
+    right: -50px;
+    background: #3b82f6;
+}
+
+.ap-glass-bottom {
+    bottom: -50px;
+    left: -20px;
+    background: #10b981;
+}
+
+/* Responsive adjustments */
+@media (max-width: 1150px) {
+    .ap-title { font-size: 4rem; }
+    .ap-grid { gap: 40px; }
+}
+
+@media (max-width: 991px) {
+    .ap-grid {
+        grid-template-columns: 1fr;
+    }
+    .ap-content-side {
+        padding-right: 0;
+        max-width: none;
+        order: 2;
+    }
+    .ap-visual-side {
+        order: 1;
+        margin-bottom: 40px;
+    }
+    .ap-title { font-size: 3.5rem; text-align: center; }
+    .ap-subtitle { text-align: center; margin-left: auto; margin-right: auto; }
+}
+
+@media (max-width: 600px) {
+    .ambulance-services-premium-section { padding: 80px 20px; }
+    .ap-title { font-size: 2.8rem; }
+}

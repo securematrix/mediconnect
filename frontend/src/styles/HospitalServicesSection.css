@@ -1,0 +1,231 @@
+@import url('https://fonts.googleapis.com/css2?family=Outfit:wght@300..900&display=swap');
+
+.hosp-services-premium-section {
+    position: relative;
+    padding: 120px 40px;
+    background: #ffffff; /* Clean white backdrop */
+    min-height: 100vh;
+    display: flex;
+    align-items: center;
+    overflow: hidden;
+    font-family: 'Outfit', sans-serif;
+}
+
+.hosp-premium-container {
+    max-width: 1400px;
+    margin: 0 auto;
+    width: 100%;
+    position: relative;
+    z-index: 10;
+}
+
+.hosp-premium-header {
+    margin-bottom: 70px;
+    max-width: 800px;
+}
+
+.hosp-premium-title {
+    font-size: 5rem;
+    font-weight: 900;
+    color: #1e3a8a; /* Deep Hospital Blue */
+    line-height: 1.1;
+    margin-bottom: 20px;
+    letter-spacing: -2px;
+}
+
+.hosp-premium-subtitle {
+    font-size: 1.6rem;
+    color: #64748b;
+    font-weight: 500;
+    max-width: 650px;
+}
+
+.hosp-premium-content {
+    display: grid;
+    grid-template-columns: 1.1fr 0.9fr;
+    gap: 100px;
+    align-items: flex-start;
+}
+
+/* Features side styling */
+.hosp-features-side {
+    display: flex;
+    flex-direction: column;
+    gap: 25px;
+}
+
+.hosp-feature-card {
+    display: flex;
+    gap: 35px;
+    background: rgba(248, 250, 252, 0.8);
+    backdrop-filter: blur(10px);
+    padding: 40px;
+    border-radius: 35px;
+    border: 1px solid rgba(0,0,0,0.03);
+    transition: all 0.5s cubic-bezier(0.19, 1, 0.22, 1);
+}
+
+.hosp-feature-card:hover {
+    transform: translateX(15px) scale(1.02);
+    box-shadow: 0 40px 80px rgba(0,0,100,0.06);
+    border-color: #1e3a8a;
+}
+
+.hosp-feature-icon-wrap {
+    width: 90px;
+    height: 90px;
+    border-radius: 28px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+    background: #fff;
+    box-shadow: 0 10px 25px rgba(0,0,0,0.05);
+}
+
+.premium-card-red .hosp-feature-icon-wrap { color: #ef4444; background: #fff5f5; }
+.premium-card-rose .hosp-feature-icon-wrap { color: #be123c; background: #fff1f2; }
+.premium-card-blue .hosp-feature-icon-wrap { color: #2563eb; background: #eff6ff; }
+.premium-card-slate .hosp-feature-icon-wrap { color: #475569; background: #f1f5f9; }
+
+.hosp-feature-content h3 {
+    font-size: 1.6rem;
+    font-weight: 800;
+    color: #1e293b;
+    margin-bottom: 12px;
+}
+
+.hosp-feature-content ul {
+    list-style: none;
+    padding: 0;
+    margin: 0;
+}
+
+.hosp-feature-content ul li {
+    font-size: 1.05rem;
+    color: #64748b;
+    line-height: 1.6;
+    margin-bottom: 8px;
+    position: relative;
+    padding-left: 20px;
+}
+
+.hosp-feature-content ul li::before {
+    content: "•";
+    position: absolute;
+    left: 0;
+    color: inherit;
+    font-weight: 900;
+}
+
+/* Small Grid side row for bottom features */
+.hosp-small-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 20px;
+}
+
+.hosp-small-card {
+    background: #f8fafc;
+    padding: 25px;
+    border-radius: 25px;
+    display: flex;
+    gap: 20px;
+    align-items: center;
+    border: 1px solid rgba(0,0,0,0.02);
+}
+
+.hosp-small-icon-wrap {
+    width: 50px;
+    height: 50px;
+    border-radius: 15px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+    box-shadow: 0 5px 15px rgba(0,0,0,0.04);
+}
+
+.orange-icon { color: #f97316; background: #fff7ed; }
+.teal-icon { color: #0d9488; background: #f0fdfa; }
+
+.hosp-small-content h3 {
+    font-size: 1.1rem;
+    font-weight: 800;
+    color: #1e293b;
+    margin-bottom: 4px;
+}
+
+.hosp-small-content p {
+    font-size: 0.9rem;
+    color: #64748b;
+}
+
+.extra-detail { font-weight: 600; color: #1e3a8a !important; margin-top: 5px; }
+
+/* Visual Area Styling */
+.hosp-visual-area {
+    position: relative;
+}
+
+.hosp-main-image-wrap {
+    position: sticky;
+    top: 50px;
+}
+
+.hosp-building-img {
+    width: 100%;
+    height: auto;
+    border-radius: 40px;
+    box-shadow: 0 100px 150px rgba(0,0,0,0.15);
+    transform: perspective(1000px) rotateY(-5deg);
+    transition: all 0.5s ease;
+}
+
+.hosp-mockup-floating {
+    position: absolute;
+    bottom: -60px;
+    right: -40px;
+    width: 320px;
+    z-index: 20;
+    animation: floatingMockup 6s ease-in-out infinite;
+}
+
+.hosp-mockup-img {
+    width: 100%;
+    height: auto;
+    border-radius: 35px;
+    box-shadow: 0 40px 100px rgba(0,0,0,0.3);
+    position: relative;
+    z-index: 21;
+}
+
+.hosp-mockup-shadow {
+    position: absolute;
+    bottom: -20px;
+    left: 50%;
+    transform: translateX(-50%);
+    width: 80%;
+    height: 40px;
+    background: rgba(0,0,0,0.1);
+    filter: blur(20px);
+    z-index: 10;
+}
+
+@keyframes floatingMockup {
+    0%, 100% { transform: translateY(0) rotate(2deg); }
+    50% { transform: translateY(-25px) rotate(-2deg); }
+}
+
+@media (max-width: 1280px) {
+    .hosp-premium-title { font-size: 4rem; }
+    .hosp-premium-content { grid-template-columns: 1fr; gap: 60px; }
+    .hosp-visual-area { order: -1; margin-bottom: 40px; }
+    .hosp-mockup-floating { width: 250px; bottom: -30px; right: 0; }
+}
+
+@media (max-width: 768px) {
+    .hosp-small-grid { grid-template-columns: 1fr; }
+    .hosp-feature-card { padding: 30px; flex-direction: column; gap: 20px; }
+    .hosp-premium-title { font-size: 3rem; }
+}

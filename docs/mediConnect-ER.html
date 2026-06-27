@@ -1,0 +1,246 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>MediConnect - Academic ER Diagram</title>
+    <script src="https://cdn.jsdelivr.net/npm/mermaid/dist/mermaid.min.js"></script>
+    <style>
+        :root {
+            --primary-color: #000000;
+            --bg-color: #ffffff;
+            --font-family: 'Times New Roman', Times, serif;
+        }
+
+        body {
+            font-family: var(--font-family);
+            background-color: var(--bg-color);
+            color: var(--primary-color);
+            margin: 0;
+            padding: 20px;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+        }
+
+        .header {
+            text-align: center;
+            margin-bottom: 20px;
+        }
+
+        .diagram-wrapper {
+            width: 100%;
+            max-width: 1600px;
+            background: white;
+            padding: 20px;
+            overflow: visible;
+        }
+
+        /* Mermaid Chen Styling */
+        .node rect {
+            fill: #fff !important;
+            stroke: #000 !important;
+            stroke-width: 1.5px !important;
+        }
+
+        .node polygon {
+            fill: #fff !important;
+            stroke: #000 !important;
+            stroke-width: 1.2px !important;
+        }
+
+        .node ellipse,
+        .node circle {
+            fill: #fff !important;
+            stroke: #000 !important;
+            stroke-width: 1px !important;
+        }
+
+        .edgePath path {
+            stroke: #000 !important;
+            stroke-width: 1px !important;
+        }
+
+        .label {
+            color: #000 !important;
+            font-family: 'Times New Roman', serif !important;
+        }
+
+        .controls {
+            position: fixed;
+            top: 10px;
+            right: 10px;
+        }
+
+        button {
+            padding: 8px 16px;
+            background: white;
+            border: 1px solid black;
+            cursor: pointer;
+            font-family: inherit;
+        }
+
+        @media print {
+            .controls {
+                display: none;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <div class="header">
+        <h2 style="text-transform: uppercase;">MediConnect Entity Relationship Diagram</h2>
+    </div>
+
+    <div class="controls">
+        <button onclick="window.print()">Export PDF</button>
+    </div>
+
+    <div class="diagram-wrapper">
+        <div class="mermaid">
+            graph LR
+            %% Enteties
+            Admin[Admin]
+            User[Users]
+            Donor[Donor]
+            ReceiverRole[Receiver]
+            Volunteer[Volunteer]
+            Elderly[Elderly_Profile]
+            Emergency[Emergency_Request]
+            BloodReq[Blood_Request]
+            OrganReq[Organ_Request]
+            Ambulance[Ambulance]
+            Hospital[Hospital]
+            ReceiverEntity[Receiver]
+            Log[Activity_Log]
+
+            %% ISA
+            ISA{ISA}
+            User --- ISA
+            ISA --- Donor
+            ISA --- ReceiverRole
+            ISA --- Volunteer
+
+            %% Relationships
+            Manages{Manages}
+            Monitors{Monitors}
+            Views{Views}
+            Creates{Creates}
+            Has{Has}
+            Fulfills{Fulfills}
+            Triggers{Triggers}
+            Handles{Handles}
+            AssignedTo{Assigned To}
+            Receives{Receives}
+            Processes{Processes}
+
+            %% Connections
+            Admin ---|1| Manages
+            Manages ---|N| User
+
+            Admin ---|1| Monitors
+            Monitors ---|N| BloodReq
+            Monitors ---|N| OrganReq
+
+            Admin ---|1| Views
+            Views ---|N| Log
+
+            User ---|1| Creates
+            Creates ---|N| BloodReq
+            Creates ---|N| OrganReq
+
+            User ---|1| Has
+            Has ---|N| Log
+
+            Donor ---|1| Fulfills
+            Fulfills ---|N| BloodReq
+            Fulfills ---|N| ReceiverEntity
+
+            ReceiverRole ---|1| Creates
+            Creates ---|N| ReceiverEntity
+
+            Elderly ---|1| Triggers
+            Triggers ---|1| Emergency
+
+            Volunteer ---|1| Handles
+            Handles ---|N| Emergency
+
+            Emergency ---|N| AssignedTo
+            AssignedTo ---|1| Ambulance
+
+            Ambulance ---|1| Receives
+            Receives ---|1| Hospital
+
+            Hospital ---|1| Processes
+            Processes ---|N| BloodReq
+            Hospital ---|1| Processes
+            Processes ---|N| OrganReq
+
+            %% Attributes
+            U1([<u>user_id</u>]) --- User
+            U2([name]) --- User
+            U3([email]) --- User
+            U4([id_poof]) --- User
+
+            A1([<u>admin_id</u>]) --- Admin
+            A2([name]) --- Admin
+
+            D1([<u>donor_id</u>]) --- Donor
+            D2([blood_group]) --- Donor
+
+            RE1([<u>receiver_id</u>]) --- ReceiverEntity
+            RE2([hospital_id FK]) --- ReceiverEntity
+
+            V1([<u>volunteer_id</u>]) --- Volunteer
+            V2([availability]) --- Volunteer
+
+            E1([<u>elderly_id</u>]) --- Elderly
+            E2([age]) --- Elderly
+
+            EM1([<u>emergency_id</u>]) --- Emergency
+            EM2([location]) --- Emergency
+
+            H1([<u>hospital_id</u>]) --- Hospital
+            H2([address]) --- Hospital
+
+            AM1([<u>ambulance_id</u>]) --- Ambulance
+            AM2([vehicle_number]) --- Ambulance
+
+            BR1([<u>blood_req_id</u>]) --- BloodReq
+            OR1([<u>organ_req_id</u>]) --- OrganReq
+
+            L1([<u>log_id</u>]) --- Log
+            L2([action_type]) --- Log
+
+            %% CSS Classes
+            classDef ent fill:#fff,stroke:#000,stroke-width:2px;
+            classDef rel fill:#fff,stroke:#000,stroke-width:1.2px;
+            classDef attr fill:#fff,stroke:#000,stroke-width:1px;
+
+            class
+            Admin,User,Donor,ReceiverRole,Volunteer,Elderly,Emergency,BloodReq,OrganReq,Ambulance,Hospital,ReceiverEntity,Log
+            ent;
+            class Manages,Monitors,Views,Creates,Has,Fulfills,Triggers,Handles,AssignedTo,Receives,Processes,ISA rel;
+            class U1,U2,U3,U4,A1,A2,D1,D2,RE1,RE2,V1,V2,E1,E2,EM1,EM2,H1,H2,AM1,AM2,BR1,OR1,L1,L2 attr;
+        </div>
+    </div>
+
+    <script>
+        mermaid.initialize({
+            startOnLoad: true,
+            theme: 'neutral',
+            flowchart: {
+                useMaxWidth: false,
+                htmlLabels: true,
+                nodeSpacing: 50,
+                rankSpacing: 50
+            }
+        });
+    </script>
+
+</body>
+
+</html>

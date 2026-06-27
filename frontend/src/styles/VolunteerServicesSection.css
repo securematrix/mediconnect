@@ -1,0 +1,206 @@
+@import url('https://fonts.googleapis.com/css2?family=Outfit:wght@300..900&display=swap');
+
+.volunteer-services-premium-section {
+    position: relative;
+    padding: 120px 40px;
+    background: #ffffff;
+    min-height: 100vh;
+    display: flex;
+    align-items: center;
+    overflow: hidden;
+    font-family: 'Outfit', sans-serif;
+}
+
+.vs-premium-container {
+    max-width: 1400px;
+    margin: 0 auto;
+    width: 100%;
+}
+
+.vs-premium-header {
+    margin-bottom: 60px;
+}
+
+.vs-premium-title {
+    font-size: 5rem;
+    font-weight: 900;
+    color: #0f172a;
+    line-height: 1.1;
+    margin-bottom: 20px;
+    letter-spacing: -2px;
+}
+
+.vs-premium-subtitle {
+    font-size: 1.6rem;
+    color: #64748b;
+    font-weight: 500;
+}
+
+.vs-premium-content {
+    display: grid;
+    grid-template-columns: 1.1fr 0.9fr;
+    gap: 100px;
+    align-items: flex-start;
+}
+
+/* Features side styling */
+.vs-features-side {
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+}
+
+.vs-feature-card {
+    display: flex;
+    gap: 30px;
+    background: #f8fafc;
+    padding: 35px;
+    border-radius: 35px;
+    border: 1px solid rgba(0,0,0,0.02);
+    transition: all 0.5s cubic-bezier(0.19, 1, 0.22, 1);
+}
+
+.vs-feature-card:hover {
+    transform: translateX(12px) scale(1.02);
+    box-shadow: 0 40px 80px rgba(0,0,0,0.06);
+    background: #ffffff;
+    border-color: #2563eb;
+}
+
+.vs-feature-icon-wrap {
+    width: 80px;
+    height: 80px;
+    border-radius: 25px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+    box-shadow: 0 10px 20px rgba(0,0,0,0.04);
+}
+
+.vs-card-rose .vs-feature-icon-wrap { color: #e11d48; background: #fff1f2; }
+.vs-card-orange .vs-feature-icon-wrap { color: #f59e0b; background: #fffbeb; }
+.vs-card-teal .vs-feature-icon-wrap { color: #0d9488; background: #f0fdfa; }
+.vs-card-blue .vs-feature-icon-wrap { color: #2563eb; background: #eff6ff; }
+
+.vs-feature-content h3 {
+    font-size: 1.5rem;
+    font-weight: 800;
+    color: #1e293b;
+    margin-bottom: 8px;
+}
+
+.vs-feature-content p {
+    font-size: 1.05rem;
+    color: #64748b;
+    line-height: 1.5;
+}
+
+/* Bottom small grid */
+.vs-bottom-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 20px;
+}
+
+.vs-small-card {
+    background: #f1f5f9;
+    padding: 25px;
+    border-radius: 25px;
+    display: flex;
+    gap: 20px;
+    align-items: center;
+}
+
+.vs-small-icon {
+    flex-shrink: 0;
+}
+
+.vs-small-icon.blue { color: #2563eb; }
+.vs-small-icon.green { color: #16a34a; }
+
+.vs-small-text h3 {
+    font-size: 1.1rem;
+    font-weight: 800;
+    color: #1e293b;
+    margin-bottom: 2px;
+}
+
+.vs-small-text p {
+    font-size: 0.9rem;
+    color: #64748b;
+}
+
+/* Visual Area Styling */
+.vs-visual-area {
+    position: relative;
+}
+
+.vs-main-image-wrap {
+    position: relative;
+    border-radius: 50px;
+    overflow: hidden;
+}
+
+.vs-action-img {
+    width: 100%;
+    height: auto;
+    border-radius: 40px;
+    display: block;
+    transform: scale(1.1);
+    transition: transform 10s ease-out;
+}
+
+.vs-main-image-wrap:hover .vs-action-img {
+    transform: scale(1);
+}
+
+.vs-action-overlay {
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(to top, rgba(0,0,0,0.4), transparent);
+}
+
+/* Mockup */
+.vs-mockup-floating {
+    position: absolute;
+    bottom: -40px;
+    right: -20px;
+    width: 300px;
+    z-index: 20;
+    animation: floatVertical 6s ease-in-out infinite;
+}
+
+.vs-mockup-img {
+    width: 100%;
+    height: auto;
+    border-radius: 35px;
+    box-shadow: 0 50px 100px rgba(0,0,0,0.4);
+    position: relative;
+    z-index: 2;
+}
+
+.vs-mockup-glow {
+    position: absolute;
+    inset: -20px;
+    background: radial-gradient(circle, rgba(37, 99, 235, 0.2), transparent 70%);
+    z-index: 1;
+    filter: blur(20px);
+}
+
+@keyframes floatVertical {
+    0%, 100% { transform: translateY(0) rotate(1deg); }
+    50% { transform: translateY(-20px) rotate(-1deg); }
+}
+
+@media (max-width: 1280px) {
+    .vs-premium-title { font-size: 4rem; }
+    .vs-premium-content { grid-template-columns: 1fr; gap: 60px; }
+    .vs-visual-area { order: -1; }
+    .vs-mockup-floating { width: 250px; bottom: -20px; right: 0; }
+}
+
+@media (max-width: 768px) {
+    .vs-bottom-grid { grid-template-columns: 1fr; }
+    .vs-premium-title { font-size: 3rem; }
+}

@@ -1,0 +1,868 @@
+/* ═══════════════════════════════════════════════════════════════
+   Ambulance Dashboard - Complete Styling
+   Emergency accent: #dc2626  |  Dark bg: #0f172a
+   ═══════════════════════════════════════════════════════════════ */
+
+/* ── Shared layout reuse from VolunteerDashboard ─────────────── */
+/* The component also imports VolunteerDashboard.css for
+   .volunteer-dashboard-container, .volunteer-layout,
+   .volunteer-sidebar, landing/dashboard mode header toggles.    */
+
+/* ── Sidebar - Ambulance Theme ───────────────────────────────── */
+.amb-sidebar-vehicle {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    padding: 12px 8px 16px;
+    border-bottom: 1px solid #f0f4f8;
+    margin-bottom: 12px;
+}
+
+.amb-sidebar-icon {
+    width: 46px;
+    height: 46px;
+    border-radius: 12px;
+    background: linear-gradient(135deg, #fee2e2, #fecaca);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+    color: #dc2626;
+}
+
+.amb-sidebar-name {
+    font-weight: 700;
+    font-size: 0.9rem;
+    color: #1e293b;
+    line-height: 1.2;
+}
+
+.amb-sidebar-sub {
+    font-size: 0.72rem;
+    color: #94a3b8;
+    margin-top: 2px;
+}
+
+.amb-status-dot {
+    display: inline-block;
+    width: 8px;
+    height: 8px;
+    border-radius: 50%;
+    background: #22c55e;
+    margin-right: 5px;
+    box-shadow: 0 0 0 2px rgba(34, 197, 94, .25);
+}
+
+.amb-status-dot.busy {
+    background: #ef4444;
+    box-shadow: 0 0 0 2px rgba(239, 68, 68, .25);
+}
+
+/* ── Stat Cards ──────────────────────────────────────────────── */
+.amb-stat-grid {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 18px;
+    margin-bottom: 24px;
+}
+
+@media (max-width: 1100px) {
+    .amb-stat-grid {
+        grid-template-columns: repeat(2, 1fr);
+    }
+}
+
+@media (max-width: 600px) {
+    .amb-stat-grid {
+        grid-template-columns: 1fr;
+    }
+}
+
+.amb-stat-card {
+    background: #fff;
+    border-radius: 18px;
+    padding: 22px 20px;
+    border: 1.5px solid #f1f5f9;
+    box-shadow: 0 4px 16px rgba(0, 0, 0, .05);
+    transition: transform .25s, box-shadow .25s;
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+}
+
+.amb-stat-card:hover {
+    transform: translateY(-4px);
+    box-shadow: 0 14px 32px rgba(0, 0, 0, .09);
+}
+
+.amb-stat-label {
+    font-size: 0.7rem;
+    font-weight: 800;
+    text-transform: uppercase;
+    letter-spacing: .06em;
+    color: #94a3b8;
+    margin-bottom: 8px;
+}
+
+.amb-stat-value {
+    font-size: 1.55rem;
+    font-weight: 900;
+    color: #1e293b;
+    line-height: 1;
+}
+
+.amb-stat-icon {
+    padding: 10px;
+    border-radius: 12px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+}
+
+.icon-red {
+    background: #fee2e2;
+    color: #dc2626;
+}
+
+.icon-blue {
+    background: #dbeafe;
+    color: #2563eb;
+}
+
+.icon-amber {
+    background: #fef3c7;
+    color: #d97706;
+}
+
+.icon-green {
+    background: #dcfce7;
+    color: #16a34a;
+}
+
+.icon-purple {
+    background: #ede9fe;
+    color: #7c3aed;
+}
+
+.icon-indigo {
+    background: #e0e7ff;
+    color: #4f46e5;
+}
+
+/* ── Overview Two-col layout ─────────────────────────────────── */
+.amb-overview-grid {
+    display: grid;
+    grid-template-columns: 1fr 300px;
+    gap: 20px;
+}
+
+@media (max-width: 1000px) {
+    .amb-overview-grid {
+        grid-template-columns: 1fr;
+    }
+}
+
+/* ── Generic content card ─────────────────────────────────────── */
+.amb-card {
+    background: #fff;
+    border-radius: 18px;
+    padding: 24px;
+    border: 1.5px solid #f1f5f9;
+    box-shadow: 0 4px 16px rgba(0, 0, 0, .05);
+}
+
+.amb-card-title {
+    font-size: 0.95rem;
+    font-weight: 800;
+    color: #1e293b;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    margin-bottom: 18px;
+}
+
+/* ── MDT Panel ────────────────────────────────────────────────── */
+.amb-mdt-panel {
+    background: #0f172a;
+    border-radius: 18px;
+    padding: 24px;
+    color: #fff;
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+}
+
+.amb-mdt-title {
+    font-size: 0.7rem;
+    font-weight: 800;
+    text-transform: uppercase;
+    letter-spacing: .08em;
+    color: #64748b;
+    margin-bottom: 4px;
+}
+
+.amb-mdt-row {
+    background: rgba(255, 255, 255, .05);
+    border: 1px solid rgba(255, 255, 255, .08);
+    border-radius: 12px;
+    padding: 14px 16px;
+}
+
+.amb-mdt-row-label {
+    font-size: 0.65rem;
+    text-transform: uppercase;
+    font-weight: 800;
+    letter-spacing: .06em;
+    color: #64748b;
+    margin-bottom: 4px;
+}
+
+.amb-mdt-row-value {
+    font-size: 1rem;
+    font-weight: 700;
+    color: #f1f5f9;
+}
+
+.amb-mdt-row-value.connected {
+    color: #4ade80;
+}
+
+.amb-mdt-quote {
+    background: rgba(220, 38, 38, .1);
+    border: 1px solid rgba(220, 38, 38, .2);
+    border-radius: 12px;
+    padding: 12px 16px;
+    font-size: 0.78rem;
+    font-style: italic;
+    color: #fca5a5;
+    line-height: 1.5;
+    margin-top: 8px;
+}
+
+/* ── Tables ───────────────────────────────────────────────────── */
+.amb-table-wrap {
+    overflow-x: auto;
+    border-radius: 12px;
+}
+
+.amb-table {
+    width: 100%;
+    border-collapse: separate;
+    border-spacing: 0;
+}
+
+.amb-table th {
+    background: #f8fafc;
+    padding: 14px 16px;
+    text-align: left;
+    font-size: 0.7rem;
+    font-weight: 800;
+    text-transform: uppercase;
+    letter-spacing: .05em;
+    color: #64748b;
+    border-bottom: 2px solid #f1f5f9;
+}
+
+.amb-table td {
+    padding: 14px 16px;
+    border-bottom: 1px solid #f8fafc;
+    vertical-align: middle;
+    font-size: 0.875rem;
+    color: #334155;
+}
+
+.amb-table tbody tr:last-child td {
+    border-bottom: none;
+}
+
+.amb-table tbody tr:hover td {
+    background: #f8fafc;
+}
+
+/* ── Type badges ──────────────────────────────────────────────── */
+.amb-badge {
+    display: inline-block;
+    padding: 3px 9px;
+    border-radius: 6px;
+    font-size: 0.65rem;
+    font-weight: 800;
+    text-transform: uppercase;
+    letter-spacing: .04em;
+    white-space: nowrap;
+}
+
+.amb-badge-sos {
+    background: #dc2626;
+    color: #fff;
+}
+
+.amb-badge-hospital {
+    background: #2563eb;
+    color: #fff;
+}
+
+.amb-badge-pending {
+    background: #fef3c7;
+    color: #b45309;
+}
+
+.amb-badge-success {
+    background: #dcfce7;
+    color: #15803d;
+}
+
+.amb-badge-mission {
+    background: #ede9fe;
+    color: #6d28d9;
+}
+
+/* ── Accept/Decline inline buttons ───────────────────────────── */
+.amb-accept-btn {
+    background: #2563eb;
+    color: #fff;
+    border: none;
+    padding: 6px 14px;
+    border-radius: 8px;
+    font-size: 0.75rem;
+    font-weight: 700;
+    cursor: pointer;
+    transition: background .2s;
+}
+
+.amb-accept-btn:hover {
+    background: #1d4ed8;
+}
+
+.amb-decline-btn {
+    background: #f1f5f9;
+    color: #64748b;
+    border: none;
+    padding: 6px 12px;
+    border-radius: 8px;
+    font-size: 0.75rem;
+    font-weight: 700;
+    cursor: pointer;
+    margin-left: 6px;
+    transition: background .2s;
+}
+
+.amb-decline-btn:hover {
+    background: #e2e8f0;
+}
+
+/* ── Request Cards (Alert Queue) ─────────────────────────────── */
+.amb-queue-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(320px, 1fr));
+    gap: 18px;
+}
+
+.amb-request-card {
+    background: #fff;
+    border-radius: 18px;
+    border: 1.5px solid #e2e8f0;
+    padding: 20px;
+    transition: box-shadow .2s, transform .2s;
+}
+
+.amb-request-card:hover {
+    box-shadow: 0 8px 24px rgba(0, 0, 0, .09);
+    transform: translateY(-3px);
+}
+
+.amb-request-card.sos {
+    border-color: #fca5a5;
+    background: #fff8f8;
+}
+
+.amb-request-card-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 14px;
+}
+
+.amb-request-time {
+    display: flex;
+    align-items: center;
+    gap: 4px;
+    font-size: 0.72rem;
+    color: #94a3b8;
+    font-weight: 600;
+}
+
+.amb-request-name {
+    font-size: 1rem;
+    font-weight: 800;
+    color: #1e293b;
+    margin-bottom: 8px;
+}
+
+.amb-request-location {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    font-size: 0.82rem;
+    color: #64748b;
+    margin-bottom: 16px;
+}
+
+.amb-request-actions {
+    display: flex;
+    gap: 10px;
+}
+
+.amb-btn-accept-full {
+    flex: 1;
+    background: linear-gradient(135deg, #2563eb, #1d4ed8);
+    color: #fff;
+    border: none;
+    padding: 10px 16px;
+    border-radius: 10px;
+    font-size: 0.82rem;
+    font-weight: 700;
+    cursor: pointer;
+    transition: opacity .2s;
+}
+
+.amb-btn-accept-full:hover {
+    opacity: .88;
+}
+
+.amb-btn-decline-full {
+    background: #f1f5f9;
+    color: #64748b;
+    border: none;
+    padding: 10px 14px;
+    border-radius: 10px;
+    font-size: 0.82rem;
+    font-weight: 700;
+    cursor: pointer;
+    transition: background .2s;
+}
+
+.amb-btn-decline-full:hover {
+    background: #e2e8f0;
+}
+
+/* ── Empty state ──────────────────────────────────────────────── */
+.amb-empty {
+    text-align: center;
+    padding: 60px 20px;
+    background: #f8fafc;
+    border-radius: 18px;
+    border: 2px dashed #e2e8f0;
+}
+
+.amb-empty h3 {
+    font-size: 1rem;
+    color: #94a3b8;
+    margin: 14px 0 8px;
+}
+
+.amb-empty p {
+    font-size: 0.82rem;
+    color: #cbd5e1;
+}
+
+/* ── Active Mission card ─────────────────────────────────────── */
+.amb-mission-card {
+    background: linear-gradient(135deg, #0f172a 0%, #1e1b4b 100%);
+    border-radius: 20px;
+    padding: 32px;
+    color: #fff;
+    position: relative;
+    overflow: hidden;
+}
+
+.amb-mission-card::before {
+    content: '';
+    position: absolute;
+    top: -60px;
+    right: -60px;
+    width: 200px;
+    height: 200px;
+    background: rgba(220, 38, 38, .12);
+    border-radius: 50%;
+}
+
+.amb-live-badge {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    background: #dc2626;
+    color: #fff;
+    font-size: 0.65rem;
+    font-weight: 900;
+    padding: 4px 10px;
+    border-radius: 6px;
+    text-transform: uppercase;
+    letter-spacing: .06em;
+    animation: live-pulse 1.8s ease-in-out infinite;
+    margin-bottom: 12px;
+}
+
+@keyframes live-pulse {
+
+    0%,
+    100% {
+        opacity: 1;
+    }
+
+    50% {
+        opacity: .65;
+    }
+}
+
+.amb-trip-id {
+    font-family: monospace;
+    font-size: 0.7rem;
+    color: #64748b;
+    margin-left: 10px;
+}
+
+.amb-mission-patient {
+    font-size: 2rem;
+    font-weight: 900;
+    margin: 10px 0 18px;
+    line-height: 1.1;
+}
+
+.amb-mission-detail {
+    display: flex;
+    align-items: flex-start;
+    gap: 10px;
+    margin-bottom: 12px;
+    color: #cbd5e1;
+    font-size: 0.875rem;
+}
+
+.amb-mission-detail-label {
+    font-size: 0.62rem;
+    text-transform: uppercase;
+    font-weight: 800;
+    letter-spacing: .06em;
+    color: #475569;
+    margin-bottom: 2px;
+}
+
+.amb-mission-detail-val {
+    font-weight: 700;
+    color: #e2e8f0;
+}
+
+.amb-mission-status-label {
+    font-size: 0.65rem;
+    text-transform: uppercase;
+    letter-spacing: .08em;
+    color: #475569;
+    font-weight: 800;
+    margin-bottom: 4px;
+    text-align: right;
+}
+
+.amb-mission-status-val {
+    font-size: 1.4rem;
+    font-weight: 900;
+    color: #818cf8;
+    text-align: right;
+}
+
+/* ── Progress bar ─────────────────────────────────────────────── */
+.amb-progress-wrap {
+    margin-top: 28px;
+}
+
+.amb-progress-track {
+    height: 6px;
+    background: rgba(255, 255, 255, .1);
+    border-radius: 9999px;
+    overflow: hidden;
+    margin-bottom: 12px;
+}
+
+.amb-progress-fill {
+    height: 100%;
+    background: linear-gradient(90deg, #6366f1, #818cf8);
+    border-radius: 9999px;
+    transition: width 1.2s cubic-bezier(.4, 0, .2, 1);
+}
+
+.amb-progress-labels {
+    display: flex;
+    justify-content: space-between;
+}
+
+.amb-progress-step {
+    font-size: 0.62rem;
+    font-weight: 800;
+    text-transform: uppercase;
+    letter-spacing: .04em;
+    color: #475569;
+}
+
+.amb-progress-step.done {
+    color: #818cf8;
+}
+
+/* ── Mission action buttons ───────────────────────────────────── */
+.amb-mission-actions {
+    display: flex;
+    gap: 12px;
+    margin-top: 20px;
+}
+
+.amb-mission-btn {
+    padding: 11px 24px;
+    border-radius: 12px;
+    font-size: 0.875rem;
+    font-weight: 800;
+    border: none;
+    cursor: pointer;
+    transition: opacity .2s, transform .15s;
+}
+
+.amb-mission-btn:hover {
+    opacity: .88;
+    transform: translateY(-1px);
+}
+
+.amb-btn-enroute {
+    background: #2563eb;
+    color: #fff;
+}
+
+.amb-btn-reached {
+    background: #d97706;
+    color: #fff;
+}
+
+.amb-btn-complete {
+    background: #16a34a;
+    color: #fff;
+}
+
+/* ── GPS placeholder panel ────────────────────────────────────── */
+.amb-gps-panel {
+    background: #1e293b;
+    border-radius: 18px;
+    height: 320px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    color: #475569;
+    margin-top: 20px;
+    position: relative;
+    overflow: hidden;
+}
+
+.amb-gps-panel::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background: radial-gradient(ellipse at 50% 50%, rgba(99, 102, 241, .12) 0%, transparent 70%);
+}
+
+.amb-gps-label {
+    font-size: 0.72rem;
+    font-weight: 800;
+    text-transform: uppercase;
+    letter-spacing: .08em;
+    color: #94a3b8;
+    margin-top: 10px;
+}
+
+.amb-gps-sub {
+    font-size: 0.7rem;
+    color: #475569;
+    margin-top: 6px;
+}
+
+/* ── Section header ───────────────────────────────────────────── */
+.amb-section-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    margin-bottom: 20px;
+    flex-wrap: wrap;
+    gap: 10px;
+}
+
+.amb-section-title {
+    font-size: 1.15rem;
+    font-weight: 800;
+    color: #1e293b;
+}
+
+/* ── Refresh btn ──────────────────────────────────────────────── */
+.amb-refresh-btn {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    background: #f1f5f9;
+    border: none;
+    padding: 8px 14px;
+    border-radius: 10px;
+    font-size: 0.78rem;
+    font-weight: 700;
+    cursor: pointer;
+    color: #64748b;
+    transition: background .2s;
+}
+
+.amb-refresh-btn:hover {
+    background: #e2e8f0;
+}
+
+/* ── Loading ──────────────────────────────────────────────────── */
+.amb-loading {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    height: 100vh;
+    background: #f8fafc;
+}
+
+.amb-spinner {
+    width: 44px;
+    height: 44px;
+    border: 4px solid #fee2e2;
+    border-top-color: #dc2626;
+    border-radius: 50%;
+    animation: spin 0.8s linear infinite;
+    margin-bottom: 16px;
+}
+
+@keyframes spin {
+    to {
+        transform: rotate(360deg);
+    }
+}
+
+/* ── Error / Pending Approval ─────────────────────────────────── */
+.amb-error-wrap {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    height: 100vh;
+    background: #f8fafc;
+    padding: 24px;
+}
+
+.amb-error-card {
+    background: #fff;
+    border-radius: 20px;
+    padding: 48px 36px;
+    box-shadow: 0 20px 60px rgba(0, 0, 0, .12);
+    text-align: center;
+    max-width: 400px;
+    width: 100%;
+}
+
+.amb-error-icon {
+    width: 72px;
+    height: 72px;
+    border-radius: 50%;
+    background: #fee2e2;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    margin: 0 auto 20px;
+    color: #dc2626;
+}
+
+.amb-error-card h1 {
+    font-size: 1.4rem;
+    font-weight: 900;
+    color: #1e293b;
+    margin-bottom: 8px;
+}
+
+.amb-error-card p {
+    font-size: 0.875rem;
+    color: #64748b;
+    line-height: 1.6;
+}
+
+.amb-error-actions {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    margin-top: 28px;
+}
+
+.amb-btn-primary {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    background: linear-gradient(135deg, #dc2626, #b91c1c);
+    color: #fff;
+    border: none;
+    padding: 13px 24px;
+    border-radius: 12px;
+    font-size: 0.875rem;
+    font-weight: 700;
+    cursor: pointer;
+    transition: opacity .2s;
+    width: 100%;
+}
+
+.amb-btn-primary:hover {
+    opacity: .88;
+}
+
+.amb-logout-link {
+    background: none;
+    border: none;
+    color: #94a3b8;
+    font-weight: 700;
+    font-size: 0.82rem;
+    cursor: pointer;
+    transition: color .2s;
+}
+
+.amb-logout-link:hover {
+    color: #dc2626;
+}
+
+/* ── Fade-in ──────────────────────────────────────────────────── */
+.amb-fade-in {
+    animation: ambFadeIn .35s ease-out both;
+}
+
+@keyframes ambFadeIn {
+    from {
+        opacity: 0;
+        transform: translateY(10px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+/* ── View Queue link btn ──────────────────────────────────────── */
+.amb-view-queue-btn {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    background: linear-gradient(135deg, #2563eb, #1d4ed8);
+    color: #fff;
+    border: none;
+    padding: 12px 24px;
+    border-radius: 12px;
+    font-weight: 700;
+    font-size: 0.875rem;
+    cursor: pointer;
+    margin-top: 20px;
+    transition: opacity .2s;
+}
+
+.amb-view-queue-btn:hover {
+    opacity: .88;
+}

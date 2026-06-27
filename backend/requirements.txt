@@ -1,0 +1,11 @@
+flask
+flask-cors
+flask-bcrypt
+pymongo
+pyjwt
+python-dotenv
+flask-limiter
+flask-socketio
+eventlet
+twilio
+google-genai

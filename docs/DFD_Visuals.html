@@ -1,0 +1,227 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>MediConnect DFD Visuals</title>
+    <script src="https://cdn.jsdelivr.net/npm/mermaid/dist/mermaid.min.js"></script>
+    <style>
+        :root {
+            --bg-color: #f8fafc;
+            --container-bg: #ffffff;
+            --text-main: #1e293b;
+            --accent-color: #2563eb;
+            --border-color: #e2e8f0;
+        }
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background-color: var(--bg-color);
+            color: var(--text-main);
+            margin: 0;
+            padding: 40px;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+        }
+        .container {
+            max-width: 1000px;
+            width: 100%;
+            background: var(--container-bg);
+            padding: 40px;
+            border-radius: 12px;
+            box-shadow: 0 4px 6px -1px rgb(0 0 0 / 0.1), 0 2px 4px -2px rgb(0 0 0 / 0.1);
+            margin-bottom: 40px;
+        }
+        h1, h2 {
+            text-align: center;
+            color: var(--accent-color);
+            border-bottom: 2px solid var(--border-color);
+            padding-bottom: 10px;
+            margin-bottom: 30px;
+        }
+        .mermaid {
+            display: flex;
+            justify-content: center;
+            margin: 20px 0;
+        }
+        .section-break {
+            margin-top: 60px;
+        }
+    </style>
+</head>
+<body>
+
+    <div class="container">
+        <h1>LEVEL 0: CONTEXT DFD</h1>
+        <div class="mermaid">
+            graph TD
+                Admin((ADMIN))
+                Donor((DONOR))
+                Receiver((RECEIVER))
+                Volunteer((VOLUNTEER))
+                Ambulance((AMBULANCE))
+                Hospital((HOSPITAL))
+                Elderly((ELDERLY))
+                
+                System[("MEDICONNECT SYSTEM")]
+
+                Admin -- "request" --> System
+                System -- "response" --> Admin
+                
+                Donor -- "request" --> System
+                System -- "response" --> Donor
+                
+                Receiver -- "request" --> System
+                System -- "response" --> Receiver
+                
+                Volunteer -- "request" --> System
+                System -- "response" --> Volunteer
+                
+                Ambulance -- "request" --> System
+                System -- "response" --> Ambulance
+                
+                Hospital -- "request" --> System
+                System -- "response" --> Hospital
+                
+                Elderly -- "request" --> System
+                System -- "response" --> Elderly
+
+                style System fill:#f1f5f9,stroke:#2563eb,stroke-width:4px
+                style Admin fill:#fff,stroke:#333
+                style Donor fill:#fff,stroke:#333
+                style Receiver fill:#fff,stroke:#333
+                style Volunteer fill:#fff,stroke:#333
+                style Ambulance fill:#fff,stroke:#333
+                style Hospital fill:#fff,stroke:#333
+                style Elderly fill:#fff,stroke:#333
+        </div>
+    </div>
+
+    <div class="container">
+        <h2>LEVEL 1: ADMIN MODULE</h2>
+        <div class="mermaid">
+            graph LR
+                Role((Admin))
+                Login(1.1 Login)
+                Stats(1.2 System Stats)
+                Manage(1.3 Manage Users)
+                Logs(1.4 View Logs)
+                
+                T_Users[[users]]
+                T_Donors[[donors]]
+                T_Logs[[logs]]
+                All_T[[All System Tables]]
+
+                Role -- "request" --> Login
+                Login -- "view" --> T_Users
+                
+                Role -- "request" --> Stats
+                Stats -- "view" --> All_T
+                
+                Role -- "request" --> Manage
+                Manage -- "update/delete" --> T_Users
+                Manage -- "view" --> T_Donors
+                
+                Role -- "request" --> Logs
+                Logs -- "view" --> T_Logs
+                
+                style Role fill:#fff,stroke:#333
+                style T_Users fill:#fff,stroke:#333
+                style T_Donors fill:#fff,stroke:#333
+                style T_Logs fill:#fff,stroke:#333
+                style All_T fill:#fff,stroke:#333
+        </div>
+    </div>
+
+    <div class="container">
+        <h2>LEVEL 1.2: DONOR MODULE</h2>
+        <div class="mermaid">
+            graph LR
+                Role((Donor))
+                Login(2.1 Login)
+                Profile(2.2 Manage Profile)
+                Nearby(2.3 Nearby Requests)
+                Accept(2.4 Accept Blood Req)
+                
+                T_Users[[users]]
+                T_Donors[[donors]]
+                T_Requests[[blood_requests]]
+
+                Role -- "request" --> Login
+                Login -- "view" --> T_Users
+                
+                Role -- "request" --> Profile
+                Profile -- "update" --> T_Donors
+                
+                Role -- "request" --> Nearby
+                Nearby -- "view" --> T_Requests
+                
+                Role -- "request" --> Accept
+                Accept -- "update" --> T_Requests
+                
+                style Role fill:#fff,stroke:#333
+                style T_Users fill:#fff,stroke:#333
+                style T_Donors fill:#fff,stroke:#333
+                style T_Requests fill:#fff,stroke:#333
+        </div>
+    </div>
+
+    <div class="container">
+        <h2>LEVEL 1.3: RECEIVER MODULE</h2>
+        <div class="mermaid">
+            graph LR
+                Role((Receiver))
+                Login(3.1 Login)
+                Create(3.2 Add Blood Req)
+                History(3.3 View History)
+                
+                T_Users[[users]]
+                T_Requests[[blood_requests]]
+
+                Role -- "request" --> Login
+                Login -- "view" --> T_Users
+                
+                Role -- "request" --> Create
+                Create -- "add" --> T_Requests
+                
+                Role -- "request" --> History
+                History -- "view" --> T_Requests
+                
+                style Role fill:#fff,stroke:#333
+                style T_Users fill:#fff,stroke:#333
+                style T_Requests fill:#fff,stroke:#333
+        </div>
+    </div>
+
+    <div class="container">
+        <h2>LEVEL 1.4: VOLUNTEER MODULE</h2>
+        <div class="mermaid">
+            graph LR
+                Role((Volunteer))
+                Login(4.1 Login)
+                SOS(4.2 View SOS Alerts)
+                Respond(4.3 Accept Emergency)
+                
+                T_Users[[users]]
+                T_Emergencies[[emergencies]]
+
+                Role -- "request" --> Login
+                Login -- "view" --> T_Users
+                
+                Role -- "request" --> SOS
+                SOS -- "view" --> T_Emergencies
+                
+                Role -- "request" --> Respond
+                Respond -- "update" --> T_Emergencies
+                
+                style Role fill:#fff,stroke:#333
+                style T_Users fill:#fff,stroke:#333
+                style T_Emergencies fill:#fff,stroke:#333
+        </div>
+    </div>
+
+    <script>
+        mermaid.initialize({ startOnLoad: true, theme: 'neutral' });
+    </script>
+</body>
+</html>
